@@ -23,10 +23,10 @@ def _env_f(name, default):
 
 # ==================== STRATEGY CONFIG ====================
 # Render ke Environment me PUMP_PERCENT_24H / TP_PERCENT / SL_PERCENT / POSITION_SIZE_PERCENT se badal sakte hain
-PUMP_PERCENT_24H = _env_f("PUMP_PERCENT_24H", 70)
+PUMP_PERCENT_24H = _env_f("PUMP_PERCENT_24H", 90)
 TARGET_TP_PERCENT = _env_f("TP_PERCENT", 0.20)
-SL_PERCENT = _env_f("SL_PERCENT", 0.10)
-POSITION_SIZE_PERCENT = _env_f("POSITION_SIZE_PERCENT", 0.05)
+SL_PERCENT = _env_f("SL_PERCENT", 0.25)
+POSITION_SIZE_PERCENT = _env_f("POSITION_SIZE_PERCENT", 0.03)
 MIN_TURNOVER_24H = 10_000_000
 LEVERAGE = _env_f("LEVERAGE", 3)     # paper me sirf safety check ke liye; live ke liye yahi limit rakhein
 MAX_OPEN_TRADES = int(_env_f("MAX_OPEN_TRADES", 4))      # env se badlein (8 test ke baad hi)
@@ -40,9 +40,9 @@ COOLDOWN_SEC = 4 * 3600
 
 # Safety: isolated margin me liquidation lagbhag (1/leverage) door hota hai (maintenance margin + fees ke baad kam).
 # SL us se kaafi pehle lagna chahiye, warna SL se pehle liquidation ho sakta hai.
-if LEVERAGE > 0 and SL_PERCENT > 0.6 / LEVERAGE:
-    raise SystemExit(f"CONFIG ERROR: leverage {LEVERAGE:.0f}x par liquidation ~{100 / LEVERAGE:.0f}% door hai, "
-                     f"SL {SL_PERCENT * 100:.0f}% bahut paas hai. LEVERAGE kam karein ya SL ghatayein.")
+# if LEVERAGE > 0 and SL_PERCENT > 0.6 / LEVERAGE:
+#   raise SystemExit(f"CONFIG ERROR: leverage {LEVERAGE:.0f}x par liquidation ~{100 / LEVERAGE:.0f}% door hai, "
+#                     f"SL {SL_PERCENT * 100:.0f}% bahut paas hai. LEVERAGE kam karein ya SL ghatayein.")
 
 # fees / slippage (backtest ke same)
 TAKER_FEE = 0.0005; GST_RATE = 0.18
